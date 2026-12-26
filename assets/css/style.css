@@ -35,6 +35,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: 'Inter', sans-serif;
@@ -423,9 +424,30 @@ footer {
 }
 
 @media (max-width: 760px) {
-  .hero { padding: 32px 0; }
-  .hero-inner { padding: 0 20px; }
-  .hero-photo { width: 160px; right: 20px; }
+  .wrap { padding: 0 20px; }
+  .hero { padding: 40px 0; }
+  .hero-inner {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-photo {
+    position: static;
+    order: -1;
+    width: clamp(120px, 42vw, 190px);
+    right: auto;
+    top: auto;
+    transform: none;
+    margin: 0 0 22px;
+  }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .name-assamese { font-size: clamp(1.1rem, 4.5vw, 1.5rem); }
+  .hero .role { font-size: 1rem; }
+  .hero .role-sub { font-size: 0.88rem; }
+  .hero-divider { margin: 10px auto; }
+  .social-row { justify-content: center; flex-wrap: wrap; gap: 12px 20px; }
   .section { padding: 56px 0; }
   .world-map-wrap { height: 340px; }
   .section-grid, .topic, .contact-grid, .roots-box { grid-template-columns: 1fr; }
