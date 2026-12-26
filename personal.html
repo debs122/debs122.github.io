@@ -136,16 +136,8 @@
     stay: [
       { name: "San Cristóbal de La Laguna, Tenerife, Spain", lat: 28.49, lng: -16.32 },
       { name: "Santa Barbara, California, USA", lat: 34.42, lng: -119.70 },
-      { name: "Garching, Germany", lat: 48.25, lng: 11.65 },
-      { name: "Leuven, Belgium", lat: 50.88, lng: 4.70 },
-      { name: "Kunming, China", lat: 25.04, lng: 102.71 },
-      { name: "Lijiang, China", lat: 26.86, lng: 100.22 },
-      { name: "Liège, Belgium", lat: 50.63, lng: 5.57 },
-      { name: "Birmingham, United Kingdom", lat: 52.48, lng: -1.90 },
-      { name: "Geneva / Versoix, Switzerland", lat: 46.23, lng: 6.14 },
-      { name: "Potsdam, Germany", lat: 52.40, lng: 13.06 }
-    ],
-    visited: [
+         ],
+        visited: [
       { name: "Guwahati, India", lat: 26.14, lng: 91.73 },
       { name: "Kolkata, India", lat: 22.57, lng: 88.36 },
       { name: "New Delhi, India", lat: 28.61, lng: 77.21 },
@@ -155,30 +147,41 @@
       { name: "Hallstatt, Austria", lat: 47.56, lng: 13.65 },
       { name: "Gablitz, Austria", lat: 48.24, lng: 16.14 },
       { name: "Tulln an der Donau, Austria", lat: 48.33, lng: 16.05 },
+      { name: "Salzburg, Austria", lat: 47.81, lng: 13.05 },
       { name: "Munich, Germany", lat: 48.14, lng: 11.58 },
       { name: "Berlin, Germany", lat: 52.52, lng: 13.40 },
+      { name: "Garching, Germany", lat: 48.25, lng: 11.65 },
+      { name: "Potsdam, Germany", lat: 52.40, lng: 13.06 },
       { name: "Bratislava, Slovakia", lat: 48.15, lng: 17.11 },
       { name: "Budapest, Hungary", lat: 47.50, lng: 19.04 },
       { name: "Kraków, Poland", lat: 50.06, lng: 19.94 },
       { name: "Bruges, Belgium", lat: 51.21, lng: 3.22 },
       { name: "Ghent, Belgium", lat: 51.05, lng: 3.72 },
       { name: "Brussels, Belgium", lat: 50.85, lng: 4.35 },
+      { name: "Leuven, Belgium", lat: 50.88, lng: 4.70 },
+      { name: "Liège, Belgium", lat: 50.63, lng: 5.57 },
       { name: "Lisbon, Portugal", lat: 38.72, lng: -9.14 },
       { name: "Shanghai, China", lat: 31.23, lng: 121.47 },
       { name: "Beijing, China", lat: 39.90, lng: 116.40 },
+      { name: "Kunming, China", lat: 25.04, lng: 102.71 },
+      { name: "Lijiang, China", lat: 26.86, lng: 100.22 },
       { name: "Los Angeles, USA", lat: 34.05, lng: -118.24 },
       { name: "Vilnius, Lithuania", lat: 54.69, lng: 25.28 },
       { name: "Trakai, Lithuania", lat: 54.65, lng: 24.93 },
       { name: "Riga, Latvia", lat: 56.95, lng: 24.11 },
       { name: "Tallinn, Estonia", lat: 59.44, lng: 24.75 },
+      { name: "Helsinki, Finland", lat: 60.17, lng: 24.94 },
       { name: "Meyrin (CERN), Switzerland", lat: 46.23, lng: 6.04 },
+      { name: "Geneva / Versoix, Switzerland", lat: 46.23, lng: 6.14 },
       { name: "Brno, Czech Republic", lat: 49.20, lng: 16.61 },
+      { name: "Znojmo, Czech Republic", lat: 48.86, lng: 16.05 },
       { name: "London, United Kingdom", lat: 51.51, lng: -0.13 },
+      { name: "Birmingham, United Kingdom", lat: 52.48, lng: -1.90 },
       { name: "Paris, France", lat: 48.86, lng: 2.35 },
-      { name: "Strasbourg, France", lat: 48.58, lng: 7.75 }
+      { name: "Strasbourg, France", lat: 48.58, lng: 7.75 },
+      { name: "Colmar, France", lat: 48.08, lng: 7.36 }
     ]
   };
-
   var markerStyle = {
     lived:   { radius: 7, color: '#fff', weight: 1.5, fillColor: '#4d7291', fillOpacity: 1 },
     stay:    { radius: 7, color: '#4d7291', weight: 2, fillColor: 'transparent', fillOpacity: 0 },
@@ -200,7 +203,8 @@
   var activeTileLayer = tileLayers[currentTheme()].addTo(map);
 
   var allLatLngs = [];
-  Object.keys(places).forEach(function (type) {
+  // Draw in this order so "lived" markers stay on top when points cluster
+  ['visited', 'stay', 'lived'].forEach(function (type) {
     places[type].forEach(function (place) {
       var marker = L.circleMarker([place.lat, place.lng], markerStyle[type]).addTo(map);
       marker.bindTooltip(place.name, { direction: 'top', offset: [0, -4] });
