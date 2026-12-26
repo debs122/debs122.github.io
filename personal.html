@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal | Debasish Dutta</title>
+<link href="assets/css/style.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
+</head>
+<body class="cv-page">
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Debasish Dutta</a>
+    <div class="nav-right">
+      <nav id="navLinks">
+        <a href="index.html#about">About</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#talks">Talks</a>
+        <a href="cv.html">CV</a>
+        <a href="personal.html" class="active">Personal</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Intro -->
+<section class="section">
+  <div class="wrap">
+    <h1 class="section-head" style="margin-bottom: 0.2em;">Personal</h1>
+    
+<p>
+    Outside of astrophysics, I play the violin, read, and watch films.
+    A few years ago, I also started a
+    <a href="https://www.youtube.com/@thedstring1348"
+       target="_blank" rel="noopener noreferrer">YouTube channel</a>, although it has
+    been gathering dust lately.
+</p>
+</p>
+
+<p>
+    I enjoy travelling whenever I get the chance. The map below
+    marks the places I have lived in and visited over the years.
+</p>
+  </div>
+</section>
+
+<!-- World map -->
+<section class="section alt" id="map">
+  <div class="wrap">
+    <div class="world-map-wrap" id="worldMap"></div>
+
+    <div class="map-legend">
+      <span class="map-legend-item"><span class="map-dot lived"></span> Lived</span>
+      <span class="map-legend-item"><span class="map-dot stay"></span> Short-term stay</span>
+      <span class="map-legend-item"><span class="map-dot visited"></span> Visited</span>
+    </div>
+
+    <div class="roots-box">
+      <div class="roots-text">
+        <h3>Roots &amp; Origins</h3>
+
+<p>
+    I grew up in Assam (<span lang="as">অসম</span>), a state in
+    northeastern India, on the northern bank of the mighty Brahmaputra.
+    Perhaps best known around the world for its tea, Assam is a land
+    of sprawling tea gardens, endless paddy fields, winding rivers,
+    and lush green hills. It is also home to the famous one-horned
+    rhinoceros of Kaziranga National Park and a remarkable diversity
+    of languages, cultures, and traditions.
+</p>
+      </div>
+      <div class="roots-slideshow" id="rootsSlideshow">
+        <img class="roots-slide" src="assets/images/assam/01-north-lakhimpur.jpg" alt="North Lakhimpur, Assam">
+        <img class="roots-slide" src="assets/images/assam/02-majuli-mist.jpg" alt="Majuli in the mist, Assam">
+        <img class="roots-slide" src="assets/images/assam/03-sivasagar.jpg" alt="Sivasagar, Assam">
+        <img class="roots-slide" src="assets/images/assam/04-bongaigaon-tea.jpg" alt="Tea garden near Bongaigaon, Assam">
+        <img class="roots-slide" src="assets/images/assam/05-majuli-ferry.jpg" alt="Ferry at Majuli, Assam">
+        <img class="roots-slide" src="assets/images/assam/06-kaziranga-wetland.jpg" alt="Wetland in Kaziranga, Assam">
+        <img class="roots-slide" src="assets/images/assam/07-kaziranga-rhino.jpg" alt="Rhino in Kaziranga, Assam">
+        <img class="roots-slide" src="assets/images/assam/08-brahmaputra-sunset.jpg" alt="Sunset over the Brahmaputra, Assam">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Debasish Dutta</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  var themeToggle = document.getElementById('themeToggle');
+  function currentTheme() {
+    return localStorage.getItem('theme') || 'light';
+  }
+  function applyThemeIcon() {
+    themeToggle.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
+  }
+  themeToggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    applyThemeIcon();
+  });
+  applyThemeIcon();
+
+  // ---------------------------------------------------------------------
+  // MAP DATA — to add a new place, add one line to the right array below:
+  //   { name: "City, Country", lat: 00.00, lng: 00.00 }
+  // type must be exactly one of: "lived", "stay", "visited"
+  // Find lat/lng for a place by right-clicking it on Google Maps and
+  // copying the coordinates that appear at the top of the menu.
+  // ---------------------------------------------------------------------
+  var places = {
+    lived: [
+      { name: "North Lakhimpur, Assam, India", lat: 27.24, lng: 94.11 },
+      { name: "Tezpur, Assam, India", lat: 26.63, lng: 92.80 },
+      { name: "Palakkad, Kerala, India", lat: 10.78, lng: 76.65 },
+      { name: "Bengaluru, India", lat: 12.97, lng: 77.59 },
+      { name: "Klosterneuburg, Austria", lat: 48.30, lng: 16.33 },
+      { name: "Vienna, Austria", lat: 48.21, lng: 16.37 }
+    ],
+    stay: [
+      { name: "San Cristóbal de La Laguna, Tenerife, Spain", lat: 28.49, lng: -16.32 },
+      { name: "Santa Barbara, California, USA", lat: 34.42, lng: -119.70 },
+      { name: "Garching, Germany", lat: 48.25, lng: 11.65 },
+      { name: "Leuven, Belgium", lat: 50.88, lng: 4.70 },
+      { name: "Kunming, China", lat: 25.04, lng: 102.71 },
+      { name: "Lijiang, China", lat: 26.86, lng: 100.22 },
+      { name: "Liège, Belgium", lat: 50.63, lng: 5.57 },
+      { name: "Birmingham, United Kingdom", lat: 52.48, lng: -1.90 },
+      { name: "Geneva / Versoix, Switzerland", lat: 46.23, lng: 6.14 },
+      { name: "Potsdam, Germany", lat: 52.40, lng: 13.06 }
+    ],
+    visited: [
+      { name: "Guwahati, India", lat: 26.14, lng: 91.73 },
+      { name: "Kolkata, India", lat: 22.57, lng: 88.36 },
+      { name: "New Delhi, India", lat: 28.61, lng: 77.21 },
+      { name: "Chennai, India", lat: 13.08, lng: 80.27 },
+      { name: "Puri, India", lat: 19.80, lng: 85.83 },
+      { name: "Graz, Austria", lat: 47.07, lng: 15.44 },
+      { name: "Hallstatt, Austria", lat: 47.56, lng: 13.65 },
+      { name: "Gablitz, Austria", lat: 48.24, lng: 16.14 },
+      { name: "Tulln an der Donau, Austria", lat: 48.33, lng: 16.05 },
+      { name: "Munich, Germany", lat: 48.14, lng: 11.58 },
+      { name: "Berlin, Germany", lat: 52.52, lng: 13.40 },
+      { name: "Bratislava, Slovakia", lat: 48.15, lng: 17.11 },
+      { name: "Budapest, Hungary", lat: 47.50, lng: 19.04 },
+      { name: "Kraków, Poland", lat: 50.06, lng: 19.94 },
+      { name: "Bruges, Belgium", lat: 51.21, lng: 3.22 },
+      { name: "Ghent, Belgium", lat: 51.05, lng: 3.72 },
+      { name: "Brussels, Belgium", lat: 50.85, lng: 4.35 },
+      { name: "Lisbon, Portugal", lat: 38.72, lng: -9.14 },
+      { name: "Shanghai, China", lat: 31.23, lng: 121.47 },
+      { name: "Beijing, China", lat: 39.90, lng: 116.40 },
+      { name: "Los Angeles, USA", lat: 34.05, lng: -118.24 },
+      { name: "Vilnius, Lithuania", lat: 54.69, lng: 25.28 },
+      { name: "Trakai, Lithuania", lat: 54.65, lng: 24.93 },
+      { name: "Riga, Latvia", lat: 56.95, lng: 24.11 },
+      { name: "Tallinn, Estonia", lat: 59.44, lng: 24.75 },
+      { name: "Meyrin (CERN), Switzerland", lat: 46.23, lng: 6.04 },
+      { name: "Brno, Czech Republic", lat: 49.20, lng: 16.61 },
+      { name: "London, United Kingdom", lat: 51.51, lng: -0.13 },
+      { name: "Paris, France", lat: 48.86, lng: 2.35 },
+      { name: "Strasbourg, France", lat: 48.58, lng: 7.75 }
+    ]
+  };
+
+  var markerStyle = {
+    lived:   { radius: 7, color: '#fff', weight: 1.5, fillColor: '#4d7291', fillOpacity: 1 },
+    stay:    { radius: 7, color: '#4d7291', weight: 2, fillColor: 'transparent', fillOpacity: 0 },
+    visited: { radius: 4, color: '#fff', weight: 1, fillColor: '#8fb3cb', fillOpacity: 1 }
+  };
+
+  var tileLayers = {
+    light: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS',
+      maxZoom: 16
+    }),
+    dark: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS',
+      maxZoom: 16
+    })
+  };
+
+  var map = L.map('worldMap', { scrollWheelZoom: false });
+  var activeTileLayer = tileLayers[currentTheme()].addTo(map);
+
+  var allLatLngs = [];
+  Object.keys(places).forEach(function (type) {
+    places[type].forEach(function (place) {
+      var marker = L.circleMarker([place.lat, place.lng], markerStyle[type]).addTo(map);
+      marker.bindTooltip(place.name, { direction: 'top', offset: [0, -4] });
+      allLatLngs.push([place.lat, place.lng]);
+    });
+  });
+  map.fitBounds(allLatLngs, { padding: [30, 30] });
+
+  function setMapTheme(theme) {
+    map.removeLayer(activeTileLayer);
+    activeTileLayer = tileLayers[theme].addTo(map);
+  }
+
+  // Keep map tiles in sync with the theme toggle
+  themeToggle.addEventListener('click', function () {
+    setMapTheme(currentTheme());
+  });
+
+  // Roots & Origins photo cross-fade — cycles through the images in
+  // #rootsSlideshow. To change the photos, just edit the <img src="...">
+  // list in the HTML above (any number of images works).
+  (function () {
+    var slides = document.querySelectorAll('#rootsSlideshow .roots-slide');
+    if (!slides.length) return;
+    var current = 0;
+    slides[0].classList.add('active');
+    setInterval(function () {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 4000);
+  })();
+</script>
+</body>
+</html>

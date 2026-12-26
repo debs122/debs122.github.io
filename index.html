@@ -1,122 +1,334 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Debasish Dutta</title>
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debasish Dutta</title>
+<link href="assets/css/style.css" rel="stylesheet">
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
 </head>
-
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-  <div class="container">
-    <a class="navbar-brand text-white" href="index.html">Debasish Dutta</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li><a class="nav-link active" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="research.html">Research</a></li>
-        <li><a class="nav-link" href="publications.html">Publications</a></li>
-        <li><a class="nav-link" href="talks.html">Talks</a></li>
-        <li><a class="nav-link" href="portfolio.html">Beyond Research</a></li>
-        <li><a class="nav-link" href="contact.html">Contact</a></li>
-      </ul>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Debasish Dutta</a>
+    <div class="nav-right">
+      <nav id="navLinks">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="cv.html">CV</a>
+        <a href="personal.html">Personal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
     </div>
-  </div>
-</nav>
-
-<!-- Header -->
-<header>
-  <div class="container text-center">
-    <img src="assets/images/me.jpeg" alt="Debasish Dutta" class="rounded-circle mb-3" width="180" height="180">
-    <h1>Debasish Dutta</h1>
-    <h3>PhD Student in Stellar Astrophysics | Institute of Science and Technology Austria</h3>
-    <p>Exploring stellar evolution, binary interactions, and stripped stars.</p>
-
-    <div class="mt-3">
-      <a href="https://scholar.google.com/citations?user=fV4uENsAAAAJ&hl=en" target="_blank" class="mx-2">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="Google Scholar" width="32">
-      </a>
-      <a href="https://orcid.org/0009-0000-1383-8011" target="_blank" class="mx-2">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/ORCID_iD.svg" alt="ORCID" width="32">
-      </a>
-      <a href="https://ui.adsabs.harvard.edu/public-libraries/gilVBDEfR4GdEB6IzMA8eg" target="_blank" class="mx-2">
-        <img src="https://ui.adsabs.harvard.edu/favicon.ico" alt="ADS" width="28">
-      </a>
-    </div>
-  </div>
-
-  <div class="image-credit">
-    Visualization of a binary star experiencing mass transfer. © Navid Marvi, Carnegie Institution for Science
   </div>
 </header>
 
-<!-- About / Home Section -->
-<section id="about">
-  <div class="container">
-    <h2>About Me</h2>
-    <p>
-      I am an astronomer studying the evolution of stars, focusing on binary systems and stripped stars.
-      My work combines stellar evolution and atmosphere modeling to understand how mass loss and binary
-      interactions shape stellar lifetimes. I use tools like MESA and FASTWIND to explore how stars evolve,
-      transfer mass, and reveal their inner physics through spectra.
-    </p>
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <h1>Debasish Dutta</h1>
+    <p class="name-assamese" lang="as">&#x09A6;&#x09C7;&#x09F1;&#x09BE;&#x09B6;&#x09C0;&#x09B7; &#x09A6;&#x09A4;&#x09CD;&#x09A4;</p>
+    <p class="role">Astrophysicist in training</p>
+    <p class="role-sub">Institute of Science and Technology Austria (ISTA)</p>
+    <hr class="hero-divider">
+    <div class="social-row">
+      <a href="https://scholar.google.com/citations?user=fV4uENsAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://orcid.org/0009-0000-1383-8011" target="_blank">ORCID</a>
+      <a href="https://ui.adsabs.harvard.edu/public-libraries/gilVBDEfR4GdEB6IzMA8eg" target="_blank">SciX</a>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/images/me.jpeg" alt="Debasish Dutta">
+    </div>
   </div>
 </section>
 
-<!-- Highlights Section -->
-<section id="highlights" style="background:#f7f9fc;">
-  <div class="container">
-    <div class="row text-center">
-      <div class="col-md-4 mb-4">
-        <div class="p-4 rounded shadow-sm bg-white h-100">
-          <h4>🔭 Research</h4>
-          <p>Understanding stellar evolution and binary interactions.</p>
-          <a href="research.html" class="btn btn-outline-dark btn-sm">Explore Research →</a>
+<!-- About -->
+<section class="section" id="about">
+  <div class="wrap section-grid">
+    <div>
+      <h2 class="section-head">About</h2>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-year">Sep 2024 – present</div>
+          <div class="timeline-degree">PhD in Astrophysics</div>
+          <div class="timeline-inst"><a href="https://ist.ac.at/en/home/" target="_blank">Institute of Science and Technology Austria</a></div>
+          <div class="timeline-loc">Klosterneuburg, Austria</div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-year">Aug 2021 – May 2023</div>
+          <div class="timeline-degree">MSc in Physics</div>
+          <div class="timeline-inst"><a href="http://iitpkd.ac.in/" target="_blank">Indian Institute of Technology Palakkad</a></div>
+          <div class="timeline-loc">Kanjikode, Kerala, India</div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-year">Aug 2018 – Jun 2021</div>
+          <div class="timeline-degree">BSc in Physics</div>
+          <div class="timeline-inst"><a href="https://www.tezu.ernet.in/" target="_blank">Tezpur University</a></div>
+          <div class="timeline-loc">Napaam, Tezpur, Assam, India</div>
+        </li>
+      </ol>
+    </div>
+    <div>
+      <p class="lede">
+        I am a PhD student in stellar astrophysics at ISTA, working with
+        <a href="https://www.ylvagotberg.com/" target="_blank">Ylva Götberg</a>.
+      </p>
+      <p>
+        My research focuses on the evolution of
+        massive binary stars, with a particular interest in stripped stars that have
+        lost their hydrogen-rich envelopes through interactions with a binary
+        companion. I combine theoretical modelling and spectroscopic observations to
+        investigate their physical properties, stellar winds, and evolution. I am
+        interested in understanding how binary interactions and mass loss shape the
+        lives and ultimate fates of massive stars.
+      </p>
+      I am originally from Assam, India. 
+    </div>
+  </div>
+</section>
+
+<!-- Research -->
+<section class="section alt" id="research">
+  <div class="wrap">
+    <div class="section-grid" style="margin-bottom: 48px;">
+      <h2 class="section-head">Research</h2>
+      <p class="lede">
+        My research combines theoretical modelling and observations to understand
+        the evolution of massive binary stars.
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="topic-figure">
+        <img src="assets/images/Hot_star.png" alt="Illustration of a hot star with an extended stellar wind" style="object-fit:cover; width:100%; height:100%;">
+      </div>
+      <div>
+        <h3>Stellar Winds</h3>
+        <p>
+          How much mass do stripped stars lose through their stellar winds? Despite its importance for their evolution and final fate, this remains poorly constrained, particularly for intermediate-mass stripped stars. I use ultraviolet and optical spectroscopy of stripped stars in the Magellanic Clouds, together with stellar atmosphere models computed with FASTWIND and CMFGEN, to determine their wind properties and test the mass-loss prescriptions commonly adopted in stellar evolution models.to provide the first empirical wind constraints for stripped
+          stars.
+        </p>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-figure">
+        <img src="assets/images/PSS.png" alt="HR diagram showing the puffed-up stripped star (PSS) phase for binary tracks of different initial masses in the LMC">
+      </div>
+      <div>
+        <h3>Puffed-up Stripped Stars</h3>
+        <p>
+         Stripped stars are generally expected to be hot and compact. Yet, several recently discovered systems harbour stripped stars that are significantly larger and cooler, resembling ordinary main-sequence stars. Using detailed binary evolution models computed with the stellar evolution code MESA, we showed that these stars can remain puffed up for up to 100 times longer than their thermal timescale. We also investigated what governs the duration of this phase and how common these stars are in stellar populations.d how common these systems should be in
+          stellar populations.
+        </p>
+        <p><strong>Related publication:</strong>
+          Evolutionary nature of puffed-up stripped star binaries —
+          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.215D/abstract" target="_blank">SciX Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="section-grid" style="margin-bottom: 48px;">
+      <h2 class="section-head">Publications</h2>
+          </div>
+
+    <div class="pub-group">
+      <p class="pub-group-label">First/Second Author</p>
+
+      <div class="pub-entry">
+        <div class="pub-index">[2]</div>
+        <div>
+          <div class="pub-title">High-resolution spectral analysis of three high latitude carbon stars</div>
+          <div class="pub-meta">Meenakshi Purandardas, <span class="you">Debasish Dutta</span>, Aruna Goswami, Sreeja S. Kartha — <em>PASA, 1–21, April 2025</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2025PASA...42...47P/abstract" target="_blank">SciX Link</a>
         </div>
       </div>
 
-      <div class="col-md-4 mb-4">
-        <div class="p-4 rounded shadow-sm bg-white h-100">
-          <h4>📚 Publications</h4>
-          <p>Read my latest papers and conference proceedings.</p>
-          <a href="publications.html" class="btn btn-outline-dark btn-sm">View Publications →</a>
+      <div class="pub-entry">
+        <div class="pub-index">[1]</div>
+        <div>
+          <div class="pub-title">Evolutionary nature of puffed-up stripped star binaries and their occurrence in stellar population</div>
+          <div class="pub-meta">Debasish Dutta, Jakub Klencki — <em>A&amp;A, 687, A215, July 2024</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.215D/abstract" target="_blank">SciX Link</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-group">
+      <p class="pub-group-label">Contributing Author</p>
+
+      <div class="pub-entry">
+        <div class="pub-index">[4]</div>
+        <div>
+          <div class="pub-title">A Galactic intermediate-mass stripped star with Wolf-Rayet-like wind</div>
+          <div class="pub-meta">Johanna Müller-Horn, Kareem El-Badry, Andreas A. C. Sander, Hans-Walter Rix, Lisa Blomberg, J. J. Hermes, Pranav Nagarajan, Sahar Shahaf, Harim Jin, Dominick M. Rowan, <span class="you">Debasish Dutta</span>, et al. — <em>A&amp;A, 715, A125, November 2026</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...715A.125M/abstract" target="_blank">SciX Link</a>
         </div>
       </div>
 
-      <div class="col-md-4 mb-4">
-        <div class="p-4 rounded shadow-sm bg-white h-100">
-          <h4>🎤 Talks</h4>
-          <p>Invited talks, conference presentations, and outreach lectures.</p>
-          <a href="talks.html" class="btn btn-outline-dark btn-sm">See Talks →</a>
+      <div class="pub-entry">
+        <div class="pub-index">[3]</div>
+        <div>
+          <div class="pub-title">Magnetic signatures in merger products</div>
+          <div class="pub-meta">N. Muntean, L. Bugnet, L. Buchele, <span class="you">Debasish Dutta</span>, et al. — <em>A&amp;A, 715, A45, October 2026</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...715A..45M/abstract" target="_blank">SciX Link</a>
         </div>
       </div>
 
-      <div class="col-md-4 mb-4 mx-auto">
-        <div class="p-4 rounded shadow-sm bg-white h-100">
-          <h4>🎻 Beyond Research</h4>
-          <p>Traveler, violinist, and lifelong learner exploring creativity and science.</p>
-          <a href="portfolio.html" class="btn btn-outline-dark btn-sm">See More →</a>
+      <div class="pub-entry">
+        <div class="pub-index">[2]</div>
+        <div>
+          <div class="pub-title">Revealing the companion of NGC 1850-BH1</div>
+          <div class="pub-meta">Rhys Seeburger, Sara Saracino, Sebastian Kamann, Nate Bastian, Tomer Shenar, <span class="you">Debasish Dutta</span>, Julia Bodensteiner — <em>arXiv e-prints, October 2026</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2026arXiv261037262S/abstract" target="_blank">SciX Link</a>
+        </div>
+      </div>
+
+      <div class="pub-entry">
+        <div class="pub-index">[1]</div>
+        <div>
+          <div class="pub-title">Revealing Optically Hidden Companions to Intermediate-Mass Stripped Stars with Radial Velocities</div>
+          <div class="pub-meta">Alexander Laroche, Maria R. Drout, Ylva Götberg, Bethany Ludwig, Dandan Wei, Peter Senchyna, Mathieu Renzo, <span class="you">Debasish Dutta</span>, Anna J. G. O'Grady, Max Pritzkuleit — <em>arXiv e-prints, September 2026</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260930384L/abstract" target="_blank">SciX Link</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-group">
+      <p class="pub-group-label">Conference Proceedings</p>
+
+      <div class="pub-entry">
+        <div class="pub-index">[2]</div>
+        <div>
+          <div class="pub-title">Tracing the origin of neutron-capture elements in the metal-poor star HE 1244-3036</div>
+          <div class="pub-meta">Debasish Dutta, Aruna Goswami — <em>EPJ Web of Conferences, 297, 02004, June 2024</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024EPJWC.29702004D/abstract" target="_blank">SciX Link</a>
+        </div>
+      </div>
+
+      <div class="pub-entry">
+        <div class="pub-index">[1]</div>
+        <div>
+          <div class="pub-title">On the evolutionary nature of puffed-up stripped star binaries and their occurrence in stellar populations</div>
+          <div class="pub-meta">Debasish Dutta, Jakub Klencki — <em>42nd Meeting of the Astronomical Society of India, 42, P170, January 2024</em></div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024asi..confP.170D/abstract" target="_blank">SciX Link</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Footer -->
-<footer>
-  <p>© 2025 Debasish Dutta</p>
-</footer>
+<!-- Talks -->
+<section class="section alt" id="talks">
+  <div class="wrap">
+    <h2 class="section-head" style="margin-bottom: 32px;">Talks</h2>
 
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/main.js"></script>
+    <div class="talk-group">
+      <p class="talk-group-label">Invited Talks</p>
+      <ul class="cv-list">
+        <li>Masaryk University — Brno, Czech Republic  (October 2026)</li>
+        <li>Stellar Astrophysics Group — Potsdam, Germany (October 2026)</li>
+        <li>Max Planck Institute for Astrophysics (MPA) — Garching, Germany (December 2024)</li>
+      </ul>
+    </div>
+
+    <div class="talk-group">
+      <p class="talk-group-label">Seminars and Lectures</p>
+      <ul class="cv-list">
+        <li>IAU Commission on Massive Stars — (2024) — 🎥 <a href="https://www.youtube.com/watch?v=TwLlhCrqQf0&t=574s" target="_blank">Watch on YouTube</a></li>
+      </ul>
+    </div>
+
+    <div class="talk-group">
+      <p class="talk-group-label">Conference Presentations</p>
+      <ul class="cv-list">
+        <li>ISTA–IfA Symposium — University of Vienna, Austria (2026)</li>
+        <li>National Astronomy Meeting (NAM) — Birmingham, United Kingdom (July 2026)</li>
+        <li>LIAC42 - To Be or not to Be : Understanding the star, the disk, and the stripped companions — Liège, Belgium (July 2026)</li>
+        <li>ISTA–IfA Symposium — University of Vienna, Austria (2025)</li>
+        <li>The Lifecycle of Stellar Black Holes - Kavli Institute for Theoretical Physics (KITP), UC Santa Barbara (Nov 2025)  — 🎥 <a href="https://www.youtube.com/watch?v=9ZHBFr5KX9c" target="_blank">Watch on YouTube</a></li>
+        <li>From Discovery to a Population — Lorentz Center, Leiden, Netherlands (July 2024).)</li>
+      </ul>
+    </div>
+
+    <div class="talk-group">
+      <p class="talk-group-label">Public Outreach</p>
+      <div class="talk-entry">
+        <div class="talk-title">A Tale of Two Stars: Love, Loss and Destiny</div>
+        <div class="talk-meta"><em>Think and Drink</em> — ISTA, Austria (20 November 2026)
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section dark" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="section-head">Contact</h2>
+      <p class="lede">
+        I am always happy to discuss science, exchange ideas, and explore potential
+        collaborations. Whether you have a research question or simply want to chat
+        about astronomy, life, or the world, feel free to get in touch!
+      </p>
+    </div>
+    <div>
+      <p class="contact-email">debasish.dutta@ista.ac.at</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/debasish-dutta-a67a58169/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/debs122" target="_blank">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=fV4uENsAAAAJ&hl=en" target="_blank">Google Scholar</a>
+        <a href="https://orcid.org/0009-0000-1383-8011" target="_blank">ORCID</a>
+        <a href="https://ui.adsabs.harvard.edu/public-libraries/gilVBDEfR4GdEB6IzMA8eg" target="_blank">SciX Library</a>
+      </div>
+      <address class="contact-address">
+        Moonstone Building<br>
+        Institute of Science and Technology Austria<br>
+        Am Campus 1<br>
+        3400 Klosterneuburg, Austria
+      </address>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Debasish Dutta</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  var themeToggle = document.getElementById('themeToggle');
+  function currentTheme() {
+    return localStorage.getItem('theme') || 'light';
+  }
+  function applyThemeIcon() {
+    themeToggle.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
+  }
+  themeToggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    applyThemeIcon();
+  });
+  applyThemeIcon();
+</script>
 </body>
 </html>

@@ -1,36 +1,24 @@
-# My Personal Website
+# debasish-dutta.github.io
 
-Welcome to my personal website! This is a place where I share my thoughts, projects, and interests.
+Personal academic website for Debasish Dutta, PhD student in stellar astrophysics at the Institute of Science and Technology Austria (ISTA). Built as a static site with Bootstrap 5 and hosted on GitHub Pages.
 
-## About Me
+## Pages
 
-I am a passionate individual who loves exploring the world of technology. My interests include coding, web development, and artificial intelligence. I'm constantly learning and expanding my skills in these areas.
+- `index.html` — Home / About
+- `research.html` — Research topics (puffed-up stripped stars, stellar winds)
+- `publications.html` — Journal papers and conference proceedings
+- `talks.html` — Invited talks, seminars, and conference presentations
+- `contact.html` — Contact details and links
 
-## Projects
+## Structure
 
-### Project 1: Awesome Project
+- `assets/css/style.css` — site-wide styles
+- `assets/images/` — images used across pages
 
-- Description: This project is a web application that helps users organize their tasks and boost productivity.
-- Technologies Used: HTML, CSS, JavaScript, and Node.js.
-- GitHub Repository: [Link to GitHub Repository](https://github.com/your-username/awesome-project)
+## Running locally
 
-### Project 2: Another Cool Project
+This is a static site with no build step. Open `index.html` directly in a browser, or serve the folder with any static file server, e.g.:
 
-- Description: In this project, I created a mobile app that connects users with nearby restaurants and provides them with reviews and ratings.
-- Technologies Used: React Native, Firebase, and Google Maps API.
-- GitHub Repository: [Link to GitHub Repository](https://github.com/your-username/cool-project)
-
-## Blog
-
-I also maintain a blog where I write about various topics related to technology, programming, and personal development. Feel free to check it out and leave your comments!
-
-- [Link to My Blog](https://yourblogwebsite.com)
-
-## Contact Me
-
-If you have any questions, suggestions, or collaboration opportunities, please don't hesitate to reach out to me. You can contact me through the following channels:
-
-- Email: yourname@example.com
-- LinkedIn: [Link to Your LinkedIn Profile](https://www.linkedin.com/in/your-profile)
-
-Thank you for visiting my website! Stay tuned for more exciting content and updates.
+```
+python3 -m http.server
+```
